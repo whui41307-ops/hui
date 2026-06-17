@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ar-m4a1",
+    "name": "M4A1",
+    "type": "ar",
+    "typeLabel": "突击步枪",
+    "caliber": "5.56×45mm",
+    "damage": 28,
+    "fireRate": 780,
+    "magSize": 30,
+    "reloadTime": 2.2,
+    "recoil": 18,
+    "range": 60,
+    "description": "经典北约制式突击步枪，中距离稳定输出，后坐力柔和，推荐新手入门。"
+  },
+  {
+    "id": "ar-ak74",
+    "name": "AK-74",
+    "type": "ar",
+    "typeLabel": "突击步枪",
+    "caliber": "5.45×39mm",
+    "damage": 30,
+    "fireRate": 680,
+    "magSize": 30,
+    "reloadTime": 2.5,
+    "recoil": 24,
+    "range": 55,
+    "description": "苏制 5.45mm 小口径步枪，单发伤害略高，后坐力上跳明显，短点射见长。"
+  },
+  {
+    "id": "smg-mp5",
+    "name": "MP5",
+    "type": "smg",
+    "typeLabel": "冲锋枪",
+    "caliber": "9×19mm",
+    "damage": 22,
+    "fireRate": 800,
+    "magSize": 30,
+    "reloadTime": 2.0,
+    "recoil": 12,
+    "range": 30,
+    "description": "近距离爆发稳定，后坐力极低，适合室内作战与突袭。"
+  },
+  {
+    "id": "sr-ax50",
+    "name": "AX-50",
+    "type": "sr",
+    "typeLabel": "狙击枪",
+    "caliber": ".338 Lapua",
+    "damage": 110,
+    "fireRate": 48,
+    "magSize": 5,
+    "reloadTime": 3.6,
+    "recoil": 55,
+    "range": 180,
+    "description": "大口径栓动狙击枪，远距离一击必杀，但射速与换弹均慢，需要精准瞄准。"
+  },
+  {
+    "id": "shotgun-m870",
+    "name": "M870",
+    "type": "shotgun",
+    "typeLabel": "霰弹枪",
+    "caliber": "12 Gauge",
+    "damage": 42,
+    "fireRate": 70,
+    "magSize": 6,
+    "reloadTime": 4.2,
+    "recoil": 35,
+    "range": 18,
+    "description": "泵动式霰弹枪，近距离毁伤极高，容错率低，需要预判开火时机。"
+  }
+]

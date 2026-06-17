@@ -1,0 +1,151 @@
+[
+  {
+    "id": "muzzle-compensator",
+    "name": "补偿器",
+    "slot": "muzzle",
+    "description": "降低后坐力，但略微降低射速与瞄准速度。",
+    "delta": {
+      "recoil": -15,
+      "fireRate": -5
+    }
+  },
+  {
+    "id": "muzzle-suppressor",
+    "name": "消音器",
+    "slot": "muzzle",
+    "description": "隐匿开火声，降低后坐力并略微提升射程，但伤害略降。",
+    "delta": {
+      "damage": -3,
+      "recoil": -8,
+      "range": 5
+    }
+  },
+  {
+    "id": "muzzle-flash-hider",
+    "name": "消焰器",
+    "slot": "muzzle",
+    "description": "消除枪口火光，并小幅降低后坐力。",
+    "delta": {
+      "recoil": -5
+    }
+  },
+  {
+    "id": "grip-vertical",
+    "name": "垂直握把",
+    "slot": "grip",
+    "description": "降低垂直后坐力，提高连射稳定性。",
+    "delta": {
+      "recoil": -12
+    }
+  },
+  {
+    "id": "grip-angled",
+    "name": "斜角握把",
+    "slot": "grip",
+    "description": "降低横向后坐力，并小幅提升操控速度。",
+    "delta": {
+      "recoil": -8,
+      "fireRate": 2
+    }
+  },
+  {
+    "id": "grip-stubby",
+    "name": "战术前握把",
+    "slot": "grip",
+    "description": "轻量化握把，小幅降低后坐力。",
+    "delta": {
+      "recoil": -5
+    }
+  },
+  {
+    "id": "stock-tactical",
+    "name": "战术枪托",
+    "slot": "stock",
+    "description": "平衡型枪托，降低后坐力，略增操控速度。",
+    "delta": {
+      "recoil": -10,
+      "fireRate": 3
+    }
+  },
+  {
+    "id": "stock-heavy",
+    "name": "重型枪托",
+    "slot": "stock",
+    "description": "大幅降低后坐力，但削弱操控速度。",
+    "delta": {
+      "recoil": -18,
+      "fireRate": -5
+    }
+  },
+  {
+    "id": "stock-lightweight",
+    "name": "轻型枪托",
+    "slot": "stock",
+    "description": "轻量化枪托，提高操控速度与射速响应。",
+    "delta": {
+      "recoil": -3,
+      "fireRate": 5
+    }
+  },
+  {
+    "id": "magazine-extended",
+    "name": "扩容弹匣",
+    "slot": "magazine",
+    "description": "增加弹匣容量，但换弹时间略长。",
+    "delta": {
+      "magSize": 30,
+      "reloadTime": 10
+    }
+  },
+  {
+    "id": "magazine-fast",
+    "name": "快速弹匣",
+    "slot": "magazine",
+    "description": "显著缩短换弹时间。",
+    "delta": {
+      "magSize": 10,
+      "reloadTime": -20
+    }
+  },
+  {
+    "id": "magazine-drum",
+    "name": "弹鼓",
+    "slot": "magazine",
+    "description": "大容量弹鼓，显著提升弹匣容量，但换弹较慢。",
+    "delta": {
+      "magSize": 60,
+      "reloadTime": 25,
+      "fireRate": -3
+    }
+  },
+  {
+    "id": "optic-red-dot",
+    "name": "红点瞄准镜",
+    "slot": "optic",
+    "description": "低倍率瞄具，近距离快速瞄准；对属性影响较小。",
+    "delta": {
+      "range": 3
+    }
+  },
+  {
+    "id": "optic-2x",
+    "name": "2× 战术瞄准镜",
+    "slot": "optic",
+    "description": "中等倍率，中距离作战更精准；略微降低操控速度。",
+    "delta": {
+      "range": 12,
+      "fireRate": -3
+    }
+  },
+  {
+    "id": "optic-4x",
+    "name": "4× 战术瞄准镜",
+    "slot": "optic",
+    "description": "高倍率瞄具，远距离射程提升，但降低操控速度。",
+    "delta": {
+      "range": 25,
+      "fireRate": -6,
+      "recoil": 3
+    }
+  }
+]
