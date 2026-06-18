@@ -1,35 +1,31 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
-import { MAGNIFICATIONS } from "@/lib/meta";
 
 const DEFAULT_DPI = 800;
 const DEFAULT_SENS = 5;
-const DEFAULT_MAG_INDEX = 0;
 
 const REFERENCE_DPIS = [400, 800, 1200, 1600] as const;
 
-function calcCm360(dpi: number, sens: number, coeff: number): number {
-  if (dpi <= 0 || sens <= 0 || coeff <= 0) return 0;
-  const raw = (360 / (dpi * sens * coeff)) * 2.54;
+function calcCm360(dpi: number, sens: number): number {
+  if (dpi <= 0 || sens <= 0) return 0;
+  const raw = (360 / (dpi * sens * 0.022)) * 2.54;
   return Math.round(raw * 100) / 100;
 }
 
 export default function SensitivityView() {
   const [dpi, setDpi] = useState<number>(DEFAULT_DPI);
   const [sens, setSens] = useState<number>(DEFAULT_SENS);
-  const [magIdx, setMagIdx] = useState<number>(DEFAULT_MAG_INDEX);
 
-  const mag = MAGNIFICATIONS[magIdx];
-  const cm360 = calcCm360(dpi, sens, mag.coeff);
+  const cm360 = calcCm360(dpi, sens);
 
   const reference = useMemo(
     () =>
       REFERENCE_DPIS.map((dpiVal) => ({
         dpi: dpiVal,
-        cm360: calcCm360(dpiVal, sens, mag.coeff),
+        cm360: calcCm360(dpiVal, sens),
       })),
-    [sens, mag.coeff]
+    [sens]
   );
 
   const dpiSliderPct = useCallback(
@@ -50,7 +46,7 @@ export default function SensitivityView() {
           灵敏度计算器
         </h1>
         <p className="mt-1 max-w-2xl text-sm text-ink-muted">
-          输入鼠标 DPI 与游戏内灵敏度，换算各倍镜下的实际 cm/360°。
+          输入鼠标 DPI 与游戏内灵敏度，换算实际 cm/360°。
           cm/360° 越小，鼠标越灵敏。
         </p>
       </div>
@@ -87,44 +83,11 @@ export default function SensitivityView() {
             </div>
           </div>
 
-          <div className="panel p-4">
-            <SectionLabel>选择倍镜</SectionLabel>
-            <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
-              {MAGNIFICATIONS.map((m, i) => {
-                const active = i === magIdx;
-                return (
-                  <button
-                    key={m.value}
-                    type="button"
-                    onClick={() => setMagIdx(i)}
-                    className={
-                      "flex flex-col items-center rounded-sm border py-2.5 text-xs transition " +
-                      (active
-                        ? "border-accent/70 bg-accent/15 text-accent shadow-glow"
-                        : "border-base-700 text-ink-muted hover:border-tactical-500/60 hover:text-white")
-                    }
-                  >
-                    <span className="text-sm font-semibold">{m.value}</span>
-                    <span className="mt-0.5 text-[10px] text-ink-faint">
-                      ×{m.coeff}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="mt-3 flex items-center justify-between rounded-sm border border-base-700 bg-base-950/40 px-3 py-2">
-              <span className="text-xs text-ink-muted">当前倍率</span>
-              <span className="font-mono text-sm text-white">
-                {mag.label}
-              </span>
-            </div>
-          </div>
-
-          <ReferenceTable reference={reference} currentDpi={dpi} mag={mag} />
+          <ReferenceTable reference={reference} currentDpi={dpi} />
         </div>
 
         <div className="flex flex-col gap-4 xl:sticky xl:top-4 xl:self-start">
-          <OutputPanel dpi={dpi} sens={sens} mag={mag} cm360={cm360} />
+          <OutputPanel dpi={dpi} sens={sens} cm360={cm360} />
           <HowToReadPanel cm360={cm360} />
         </div>
       </div>
@@ -217,12 +180,10 @@ function DualInput({
 function OutputPanel({
   dpi,
   sens,
-  mag,
   cm360,
 }: {
   dpi: number;
   sens: number;
-  mag: (typeof MAGNIFICATIONS)[number];
   cm360: number;
 }) {
   const quality = cm360 < 20 ? "极快" : cm360 < 40 ? "快" : cm360 < 60 ? "中等" : cm360 < 80 ? "慢" : "极慢";
@@ -246,7 +207,6 @@ function OutputPanel({
       <div className="grid grid-cols-2 gap-3 text-xs">
         <InfoCell label="鼠标 DPI" value={dpi.toString()} />
         <InfoCell label="游戏灵敏度" value={sens.toFixed(1)} />
-        <InfoCell label="当前倍镜" value={mag.value} />
         <InfoCell
           label="手感评估"
           value={quality}
@@ -265,10 +225,7 @@ function OutputPanel({
       <div className="rounded-sm border border-accent/30 bg-accent/8 p-3 text-xs text-ink-muted">
         <div className="font-semibold text-white">计算公式</div>
         <div className="mt-1 font-mono text-[11px] text-accent">
-          cm/360 = (360 / (DPI × 灵敏度 × 倍镜系数)) × 2.54
-        </div>
-        <div className="mt-1.5 text-[11px] leading-relaxed">
-          倍镜系数：{mag.value} = {mag.coeff}
+          cm/360 = 360 / (DPI × 灵敏度 × 0.022) × 2.54
         </div>
       </div>
     </div>
@@ -299,18 +256,16 @@ function InfoCell({
 function ReferenceTable({
   reference,
   currentDpi,
-  mag,
 }: {
   reference: { dpi: number; cm360: number }[];
   currentDpi: number;
-  mag: (typeof MAGNIFICATIONS)[number];
 }) {
   return (
     <div className="panel p-4">
       <div className="flex items-center justify-between">
         <SectionLabel>常见 DPI 参考表</SectionLabel>
         <span className="text-[10px] text-ink-faint">
-          基于当前灵敏度 &amp; {mag.value}
+          基于当前灵敏度
         </span>
       </div>
 

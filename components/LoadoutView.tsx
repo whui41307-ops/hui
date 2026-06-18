@@ -10,6 +10,69 @@ import type {
 import { ATTACHMENT_SLOT_ORDER, ATTACHMENT_SLOTS, STATS_META } from "@/lib/meta";
 
 type Loadout = Partial<Record<AttachmentSlot, string | null>>;
+type Preset = {
+  name: string;
+  description: string;
+  weaponId: string;
+  slots: Partial<Record<AttachmentSlot, string>>;
+};
+
+const LOADOUT_PRESETS: Preset[] = [
+  {
+    name: "腾龙全能均衡",
+    description: "18万哈夫币半改：适合全能均衡作战，强化射程与后坐控制。",
+    weaponId: "tenglong",
+    slots: {
+      gas: "high-speed-gas",
+      muzzle: "steel-bore-brake",
+      barrel: "standard-extended-barrel",
+      grip: "solid-vertical-grip",
+      magazine: "25-round-extended-mag",
+      optic: "basic-holo-15x-adjustable",
+      stock: "lightweight-buffer-stock",
+    },
+  },
+  {
+    name: "SCAR-H 中距碾压",
+    description: "20万哈夫币半改：中距离架点和高伤压制。",
+    weaponId: "scar-h",
+    slots: {
+      muzzle: "steel-bore-brake",
+      barrel: "beaver-long-barrel-scarh",
+      grip: "precision-tactical-grip",
+      rear_grip: "anti-slip-tactical-grip",
+      magazine: "20-round-precision-extended-scarh",
+      optic: "3x-precision-scope",
+      stock: "aggressive-buffer-stock",
+    },
+  },
+  {
+    name: "SVCH 室内爆发",
+    description: "16万哈夫币半改：室内攻坚和近距离爆发。",
+    weaponId: "svch",
+    slots: {
+      muzzle: "resonance-flash-brake",
+      barrel: "extended-precision-barrel",
+      handguard: "lightweight-tactical-handguard",
+      grip: "rapid-fire-light-grip",
+      magazine: "25-round-extended-mag",
+      optic: "no-magnification-holo",
+    },
+  },
+  {
+    name: "SR-3M 腰射突袭",
+    description: "15万哈夫币半改：冲锋枪腰射突袭和近距离推进。",
+    weaponId: "sr3m",
+    slots: {
+      gas: "stable-gas-device",
+      muzzle: "micro-suppressor-brake",
+      grip: "lightweight-hipfire-grip",
+      stock: "lightning-lightweight-stock",
+      magazine: "large-capacity-extended-mag",
+      side: "green-laser-side",
+    },
+  },
+];
 
 export default function LoadoutView({
   weapons,
@@ -21,13 +84,7 @@ export default function LoadoutView({
   const [weaponId, setWeaponId] = useState<string | null>(
     weapons[0]?.id ?? null
   );
-  const [loadout, setLoadout] = useState<Loadout>({
-    muzzle: null,
-    grip: null,
-    stock: null,
-    magazine: null,
-    optic: null,
-  });
+  const [loadout, setLoadout] = useState<Loadout>(() => emptyLoadout());
 
   const weapon = useMemo(
     () => weapons.find((w) => w.id === weaponId) ?? null,
@@ -35,13 +92,7 @@ export default function LoadoutView({
   );
 
   const attachmentsBySlot = useMemo(() => {
-    const map: Record<AttachmentSlot, Attachment[]> = {
-      muzzle: [],
-      grip: [],
-      stock: [],
-      magazine: [],
-      optic: [],
-    };
+    const map = emptyAttachmentMap();
     for (const a of attachments) map[a.slot].push(a);
     return map;
   }, [attachments]);
@@ -76,7 +127,7 @@ export default function LoadoutView({
 
     const result: Record<
       StatKey,
-      { base: number; pct: number; final: number }
+      { base: number | null; pct: number; final: number | null }
     > = {
       damage: {
         base: weapon.damage,
@@ -117,13 +168,20 @@ export default function LoadoutView({
   }
 
   function resetAll() {
-    setLoadout({
-      muzzle: null,
-      grip: null,
-      stock: null,
-      magazine: null,
-      optic: null,
-    });
+    setLoadout(emptyLoadout());
+  }
+
+  function applyPreset(preset: Preset) {
+    const nextWeapon =
+      weapons.find((w) => w.id === preset.weaponId) ?? weapons[0] ?? null;
+    const nextLoadout = emptyLoadout();
+
+    for (const slot of ATTACHMENT_SLOT_ORDER) {
+      nextLoadout[slot] = preset.slots[slot] ?? null;
+    }
+
+    setWeaponId(nextWeapon?.id ?? null);
+    setLoadout(nextLoadout);
   }
 
   return (
@@ -148,6 +206,8 @@ export default function LoadoutView({
               resetAll();
             }}
           />
+
+          <PresetPanel presets={LOADOUT_PRESETS} onApply={applyPreset} />
 
           {weapon && (
             <div className="panel flex flex-col gap-3 p-4">
@@ -185,7 +245,54 @@ export default function LoadoutView({
   );
 }
 
-function computeFinal(base: number, pct: number, decimals: number) {
+function PresetPanel({
+  presets,
+  onApply,
+}: {
+  presets: Preset[];
+  onApply: (preset: Preset) => void;
+}) {
+  return (
+    <div className="panel p-4">
+      <div className="flex items-center justify-between">
+        <div className="text-xs uppercase tracking-[0.3em] text-tactical-300">
+          预设方案
+        </div>
+        <span className="text-[11px] text-ink-faint">一键套用武器与配件</span>
+      </div>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        {presets.map((preset) => (
+          <button
+            key={preset.name}
+            type="button"
+            onClick={() => onApply(preset)}
+            className="rounded-sm border border-base-700 bg-base-950/40 p-3 text-left transition hover:border-accent/60 hover:bg-accent/10"
+          >
+            <div className="text-sm font-semibold text-white">{preset.name}</div>
+            <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
+              {preset.description}
+            </p>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function emptyLoadout(): Loadout {
+  return Object.fromEntries(
+    ATTACHMENT_SLOT_ORDER.map((slot) => [slot, null])
+  ) as unknown as Loadout;
+}
+
+function emptyAttachmentMap(): Record<AttachmentSlot, Attachment[]> {
+  return Object.fromEntries(
+    ATTACHMENT_SLOT_ORDER.map((slot) => [slot, []])
+  ) as unknown as Record<AttachmentSlot, Attachment[]>;
+}
+
+function computeFinal(base: number | null, pct: number, decimals: number) {
+  if (base === null) return null;
   const raw = base * (1 + pct / 100);
   const factor = Math.pow(10, decimals);
   return Math.round(raw * factor) / factor;
@@ -315,7 +422,7 @@ function StatsPanel({
   weapon: Weapon | null;
   totals: Record<
     StatKey,
-    { base: number; pct: number; final: number }
+    { base: number | null; pct: number; final: number | null }
   > | null;
   selectedAttachments: Attachment[];
 }) {
@@ -358,7 +465,10 @@ function StatsPanel({
         {STATS_META.map((m) => {
         const entry = totals[m.key];
         const diff = entry.pct;
-        const direction = directionOf(m.key, diff, metaLookup[m.key].higherIsBetter);
+        const direction =
+          entry.base === null
+            ? "none"
+            : directionOf(m.key, diff, metaLookup[m.key].higherIsBetter);
         return (
           <StatRow
             key={m.key}
@@ -415,9 +525,9 @@ function StatRow({
 }: {
   label: string;
   unit?: string;
-  base: number;
+  base: number | null;
   pct: number;
-  final: number;
+  final: number | null;
   direction: "up" | "down" | "none";
 }) {
   const color = direction === "up" ? "text-tactical-300" : direction === "down" ? "text-red-400" : "text-ink-muted";
@@ -432,7 +542,7 @@ function StatRow({
         </span>
       </div>
       <div className="flex items-center gap-2">
-        {pct !== 0 ? (
+        {base !== null && pct !== 0 ? (
           <span className={"font-mono text-xs " + color}>
           {arrow} {Math.abs(pct)}%
         </span>
@@ -486,7 +596,8 @@ function formatDelta(delta: Partial<Record<StatKey, number>>): string {
   return entries.join("，");
 }
 
-function formatNumber(n: number, decimals: number) {
+function formatNumber(n: number | null, decimals: number) {
+  if (n === null) return "—";
   if (Number.isInteger(n) && decimals === 0) return n.toString();
   return n.toFixed(decimals);
 }

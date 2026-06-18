@@ -1,151 +1,87 @@
 [
-  {
-    "id": "muzzle-compensator",
-    "name": "补偿器",
-    "slot": "muzzle",
-    "description": "降低后坐力，但略微降低射速与瞄准速度。",
-    "delta": {
-      "recoil": -15,
-      "fireRate": -5
-    }
-  },
-  {
-    "id": "muzzle-suppressor",
-    "name": "消音器",
-    "slot": "muzzle",
-    "description": "隐匿开火声，降低后坐力并略微提升射程，但伤害略降。",
-    "delta": {
-      "damage": -3,
-      "recoil": -8,
-      "range": 5
-    }
-  },
-  {
-    "id": "muzzle-flash-hider",
-    "name": "消焰器",
-    "slot": "muzzle",
-    "description": "消除枪口火光，并小幅降低后坐力。",
-    "delta": {
-      "recoil": -5
-    }
-  },
-  {
-    "id": "grip-vertical",
-    "name": "垂直握把",
-    "slot": "grip",
-    "description": "降低垂直后坐力，提高连射稳定性。",
-    "delta": {
-      "recoil": -12
-    }
-  },
-  {
-    "id": "grip-angled",
-    "name": "斜角握把",
-    "slot": "grip",
-    "description": "降低横向后坐力，并小幅提升操控速度。",
-    "delta": {
-      "recoil": -8,
-      "fireRate": 2
-    }
-  },
-  {
-    "id": "grip-stubby",
-    "name": "战术前握把",
-    "slot": "grip",
-    "description": "轻量化握把，小幅降低后坐力。",
-    "delta": {
-      "recoil": -5
-    }
-  },
-  {
-    "id": "stock-tactical",
-    "name": "战术枪托",
-    "slot": "stock",
-    "description": "平衡型枪托，降低后坐力，略增操控速度。",
-    "delta": {
-      "recoil": -10,
-      "fireRate": 3
-    }
-  },
-  {
-    "id": "stock-heavy",
-    "name": "重型枪托",
-    "slot": "stock",
-    "description": "大幅降低后坐力，但削弱操控速度。",
-    "delta": {
-      "recoil": -18,
-      "fireRate": -5
-    }
-  },
-  {
-    "id": "stock-lightweight",
-    "name": "轻型枪托",
-    "slot": "stock",
-    "description": "轻量化枪托，提高操控速度与射速响应。",
-    "delta": {
-      "recoil": -3,
-      "fireRate": 5
-    }
-  },
-  {
-    "id": "magazine-extended",
-    "name": "扩容弹匣",
-    "slot": "magazine",
-    "description": "增加弹匣容量，但换弹时间略长。",
-    "delta": {
-      "magSize": 30,
-      "reloadTime": 10
-    }
-  },
-  {
-    "id": "magazine-fast",
-    "name": "快速弹匣",
-    "slot": "magazine",
-    "description": "显著缩短换弹时间。",
-    "delta": {
-      "magSize": 10,
-      "reloadTime": -20
-    }
-  },
-  {
-    "id": "magazine-drum",
-    "name": "弹鼓",
-    "slot": "magazine",
-    "description": "大容量弹鼓，显著提升弹匣容量，但换弹较慢。",
-    "delta": {
-      "magSize": 60,
-      "reloadTime": 25,
-      "fireRate": -3
-    }
-  },
-  {
-    "id": "optic-red-dot",
-    "name": "红点瞄准镜",
-    "slot": "optic",
-    "description": "低倍率瞄具，近距离快速瞄准；对属性影响较小。",
-    "delta": {
-      "range": 3
-    }
-  },
-  {
-    "id": "optic-2x",
-    "name": "2× 战术瞄准镜",
-    "slot": "optic",
-    "description": "中等倍率，中距离作战更精准；略微降低操控速度。",
-    "delta": {
-      "range": 12,
-      "fireRate": -3
-    }
-  },
-  {
-    "id": "optic-4x",
-    "name": "4× 战术瞄准镜",
-    "slot": "optic",
-    "description": "高倍率瞄具，远距离射程提升，但降低操控速度。",
-    "delta": {
-      "range": 25,
-      "fireRate": -6,
-      "recoil": 3
-    }
-  }
+  { "id": "steel-bore-brake", "name": "钢制镗口制退器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "通用", "description": "垂直后坐-28%，水平后坐-18%。", "negative": "性价比紫级", "delta": { "recoil": -23 } },
+  { "id": "ffc-dual-flow-brake", "name": "FFC双流制退器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "步枪", "description": "垂直后坐-28%，水平后坐-18%。", "delta": { "recoil": -23 } },
+  { "id": "fortress-horizontal-compensator", "name": "堡垒水平补偿器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "步枪", "description": "水平后坐-20%。", "delta": { "recoil": -20 } },
+  { "id": "sandstorm-vertical-compensator", "name": "沙暴垂直补偿器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "机枪", "description": "垂直后坐-30%。", "delta": { "recoil": -30 } },
+  { "id": "dmr-brake", "name": "制退器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "射手步枪", "description": "水平后坐-25%。", "delta": { "recoil": -25 } },
+  { "id": "resonance-flash-brake", "name": "共鸣消焰制退器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "步枪", "description": "消除火光+稳控后坐。", "delta": { "recoil": -10 } },
+  { "id": "micro-suppressor-brake", "name": "微型消音制退器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "冲锋枪", "description": "隐蔽开火。", "delta": {} },
+  { "id": "sonic-suppressor", "name": "声波抑制器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "狙击", "description": "消音+干扰声纹。", "delta": {} },
+  { "id": "resonance-sniper-suppressor", "name": "共鸣狙击枪消音器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "狙击", "description": "消音。", "delta": {} },
+  { "id": "birdcage-flash-hider", "name": "鸟笼消焰器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "步枪", "description": "垂直后坐-20%。", "negative": "不挡视野", "delta": { "recoil": -20 } },
+  { "id": "integrated-suppressor", "name": "一体式消音器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "冲锋枪", "description": "降低枪声。", "delta": {} },
+  { "id": "whisper-tactical-suppressor", "name": "轻语战术消音器", "slot": "muzzle", "typeLabel": "枪口", "compatible": "冲锋枪", "description": "提升射程+后坐控制+据枪稳定。", "negative": "负面操控速度", "delta": { "range": 10, "recoil": -8 } },
+
+  { "id": "standard-extended-barrel", "name": "标准加长枪管", "slot": "barrel", "typeLabel": "枪管", "compatible": "步枪", "description": "射程+35%，精度+20%。", "delta": { "range": 35 } },
+  { "id": "beaver-long-barrel-scarh", "name": "海狸加长枪管(SCAR-H)", "slot": "barrel", "typeLabel": "枪管", "compatible": "SCAR-H", "description": "射程增加：40m→52m。", "delta": { "range": 30 } },
+  { "id": "typhoon-long-barrel-m7", "name": "提风长枪管(M7)", "slot": "barrel", "typeLabel": "枪管", "compatible": "M7", "description": "射程+15%，伤害衰减最小。", "delta": { "range": 15 } },
+  { "id": "sniper-long-barrel", "name": "狙击长枪管", "slot": "barrel", "typeLabel": "枪管", "compatible": "射手步枪/狙击", "description": "射程+15%，伤害衰减-30%。", "delta": { "range": 15 } },
+  { "id": "heavy-long-barrel", "name": "重型长枪管", "slot": "barrel", "typeLabel": "枪管", "compatible": "通用", "description": "射程+40%，精度+20%，穿透+15%。", "delta": { "range": 40 } },
+  { "id": "extended-precision-barrel", "name": "加长精准枪管", "slot": "barrel", "typeLabel": "枪管", "compatible": "步枪", "description": "优化初速。", "delta": { "range": 8 } },
+  { "id": "short-barrel", "name": "短枪管", "slot": "barrel", "typeLabel": "枪管", "compatible": "冲锋枪", "description": "操控+10%，腰射+8%。", "delta": { "fireRate": 10 } },
+  { "id": "svd-blackthorn-ultra-long-barrel", "name": "SVD黑刺超长枪管", "slot": "barrel", "typeLabel": "枪管", "compatible": "SVD", "description": "射程大幅提升。", "delta": { "range": 30 } },
+  { "id": "uzi-competition-long-barrel", "name": "UZI竞赛新性长枪管", "slot": "barrel", "typeLabel": "枪管", "compatible": "UZI", "description": "射程提升+稳定性。", "negative": "负面操控速度", "delta": { "range": 15, "recoil": -6 } },
+  { "id": "carbon-fiber-long-barrel-ar57", "name": "碳纤维长枪管", "slot": "barrel", "typeLabel": "枪管", "compatible": "AR-57", "description": "射程+15%。", "delta": { "range": 15 } },
+
+  { "id": "solid-vertical-grip", "name": "稳固垂直握把", "slot": "grip", "typeLabel": "前握把", "compatible": "步枪", "description": "后坐控制大幅提升。", "delta": { "recoil": -18 } },
+  { "id": "precision-tactical-grip", "name": "精密战术握把", "slot": "grip", "typeLabel": "前握把", "compatible": "步枪", "description": "据枪精度提升。", "delta": {} },
+  { "id": "resonance-gen3-vertical-grip", "name": "共振3代垂直握把", "slot": "grip", "typeLabel": "前握把", "compatible": "步枪", "description": "垂直后坐-25%，据枪稳定+15%。", "delta": { "recoil": -25 } },
+  { "id": "resonance-ergonomic-grip", "name": "共振人体工程握把", "slot": "grip", "typeLabel": "前握把", "compatible": "步枪", "description": "后坐控制+20%，操控+10%。", "delta": { "recoil": -20, "fireRate": 10 } },
+  { "id": "rk-o-foregrip", "name": "RK-O前握把", "slot": "grip", "typeLabel": "前握把", "compatible": "SCAR-H", "description": "开火稳定性+垂直后坐，无负面。", "delta": { "recoil": -15 } },
+  { "id": "practical-angled-grip", "name": "实用斜角握把", "slot": "grip", "typeLabel": "前握把", "compatible": "步枪", "description": "水平后坐-15%，开镜更快。", "delta": { "recoil": -15, "fireRate": 5 } },
+  { "id": "rapid-fire-light-grip", "name": "速射轻型握把", "slot": "grip", "typeLabel": "前握把", "compatible": "步枪", "description": "连射节奏强化。", "delta": { "fireRate": 5 } },
+  { "id": "lightweight-hipfire-grip", "name": "轻量化腰射握把", "slot": "grip", "typeLabel": "前握把", "compatible": "冲锋枪", "description": "腰射精度叠满。", "delta": {} },
+  { "id": "phase-combat-foregrip", "name": "相位战斗前握把", "slot": "grip", "typeLabel": "前握把", "compatible": "冲锋枪", "description": "操控+后坐控制+据枪稳定，无负面。", "delta": { "recoil": -10, "fireRate": 8 } },
+  { "id": "light-bipod", "name": "轻型脚架", "slot": "grip", "typeLabel": "前握把", "compatible": "射手步枪", "description": "架枪后坐清零，精度+40%。", "negative": "需架枪", "delta": { "recoil": -40 } },
+  { "id": "resonance-gen2-foregrip", "name": "共振二代前握把", "slot": "grip", "typeLabel": "前握把", "compatible": "SVD", "description": "后坐控制。", "delta": { "recoil": -12 } },
+  { "id": "balanced-ar-heavy-tower-grip", "name": "平衡AR重塔握把", "slot": "grip", "typeLabel": "前握把", "compatible": "冲锋枪", "description": "腰射+12%，开镜速度+5%。", "delta": { "fireRate": 5 } },
+
+  { "id": "scorpio-rear-grip", "name": "天蝎座后握把", "slot": "rear_grip", "typeLabel": "后握把", "compatible": "步枪", "description": "操控+12%。", "delta": { "fireRate": 12 } },
+  { "id": "anti-slip-tactical-grip", "name": "防滑战术握把", "slot": "rear_grip", "typeLabel": "后握把", "compatible": "步枪", "description": "操控速度优化。", "delta": { "fireRate": 6 } },
+  { "id": "invasion-rear-grip", "name": "侵袭后握把", "slot": "rear_grip", "typeLabel": "后握把", "compatible": "SCAR-H", "description": "操控速度+后坐控制，无负面。", "delta": { "fireRate": 6, "recoil": -8 } },
+  { "id": "precision-shooting-grip", "name": "精准射击握把", "slot": "rear_grip", "typeLabel": "后握把", "compatible": "射手步枪", "description": "单发精度+5%，据枪稳定+10%。", "delta": {} },
+
+  { "id": "dominator-stock", "name": "主宰者枪托", "slot": "stock", "typeLabel": "枪托", "compatible": "步枪/射手步枪", "description": "后坐控制+30%，据枪稳定+25%。", "delta": { "recoil": -30 } },
+  { "id": "ur-special-tactical-stock", "name": "UR特种战术枪托", "slot": "stock", "typeLabel": "枪托", "compatible": "步枪", "description": "据枪稳定+25%。", "delta": {} },
+  { "id": "lightweight-buffer-stock", "name": "轻量化缓冲枪托", "slot": "stock", "typeLabel": "枪托", "compatible": "步枪", "description": "机动与据枪稳定平衡。", "delta": { "fireRate": 5, "recoil": -5 } },
+  { "id": "aggressive-buffer-stock", "name": "侵略型缓冲枪托", "slot": "stock", "typeLabel": "枪托", "compatible": "步枪", "description": "连射稳定性强化。", "delta": { "recoil": -12 } },
+  { "id": "lightning-lightweight-stock", "name": "闪电轻量化枪托", "slot": "stock", "typeLabel": "枪托", "compatible": "冲锋枪", "description": "开镜移速+转点机动。", "delta": { "fireRate": 8 } },
+  { "id": "light-tactical-stock", "name": "轻型战术枪托", "slot": "stock", "typeLabel": "枪托", "compatible": "冲锋枪", "description": "机动+8%。", "delta": { "fireRate": 8 } },
+  { "id": "skeleton-sniper-stock", "name": "骨架狙击枪托", "slot": "stock", "typeLabel": "枪托", "compatible": "SCAR-H", "description": "操控速度大幅增加。", "negative": "小额垂直后坐负面", "delta": { "fireRate": 12, "recoil": 5 } },
+  { "id": "sniper-stable-stock", "name": "狙击稳固枪托", "slot": "stock", "typeLabel": "枪托", "compatible": "狙击", "description": "连续点射不飘。", "delta": { "recoil": -15 } },
+  { "id": "fixed-tactical-stock", "name": "固定战术枪托", "slot": "stock", "typeLabel": "枪托", "compatible": "射手步枪", "description": "点射精准。", "delta": { "recoil": -8 } },
+  { "id": "mrgs-hollow-stock", "name": "MRGS镂空枪托", "slot": "stock", "typeLabel": "枪托", "compatible": "UZI", "description": "操控+据枪稳定。", "negative": "减少开镜移速+腰射", "delta": { "fireRate": 8, "recoil": -5 } },
+
+  { "id": "25-round-extended-mag", "name": "25发扩容弹匣", "slot": "magazine", "typeLabel": "弹匣", "compatible": "步枪", "description": "续航+。", "delta": { "magSize": 25 } },
+  { "id": "40-round-fast-extended-m7", "name": "40发快速扩容(M7)", "slot": "magazine", "typeLabel": "弹匣", "compatible": "M7", "description": "续航拉满，换弹-0.8秒。", "delta": { "magSize": 33, "reloadTime": -25 } },
+  { "id": "45-round-extended-ak", "name": "45发扩容弹匣(AK)", "slot": "magazine", "typeLabel": "弹匣", "compatible": "AK12", "description": "团战续航。", "delta": { "magSize": 50 } },
+  { "id": "20-round-precision-extended-scarh", "name": "20发精准扩容", "slot": "magazine", "typeLabel": "弹匣", "compatible": "SCAR-H", "description": "高伤续航。", "delta": { "magSize": 0 } },
+  { "id": "50-round-drum-smg", "name": "50发弹鼓", "slot": "magazine", "typeLabel": "弹匣", "compatible": "冲锋枪", "description": "持续火力压制。", "delta": { "magSize": 60 } },
+  { "id": "large-capacity-extended-mag", "name": "大容量扩容弹匣", "slot": "magazine", "typeLabel": "弹匣", "compatible": "冲锋枪", "description": "近距离续航拉满。", "delta": { "magSize": 50 } },
+  { "id": "45-round-uzi-mag", "name": "45发弹匣(UZI)", "slot": "magazine", "typeLabel": "弹匣", "compatible": "UZI", "description": "+20发续航。", "negative": "大幅负面属性", "delta": { "magSize": 80, "reloadTime": 20 } },
+  { "id": "100-round-drum-m250", "name": "100发扩容弹鼓(M250)", "slot": "magazine", "typeLabel": "弹匣", "compatible": "M250", "description": "续航拉满。", "delta": { "magSize": 100 } },
+  { "id": "parallel-mag-svth", "name": "并联弹匣(SVTH)", "slot": "magazine", "typeLabel": "弹匣", "compatible": "SVTH", "description": "双20发串联续航。", "delta": { "magSize": 100 } },
+
+  { "id": "basic-holo-15x-adjustable", "name": "基础全息/1.5倍可调瞄", "slot": "optic", "typeLabel": "瞄具", "compatible": "步枪", "description": "远近通用。", "delta": {} },
+  { "id": "2x-holographic", "name": "2倍全息", "slot": "optic", "typeLabel": "瞄具", "compatible": "步枪", "description": "中近兼顾，快速跟枪。", "delta": {} },
+  { "id": "3x-adjustable-ballistic", "name": "3倍可调弹道镜", "slot": "optic", "typeLabel": "瞄具", "compatible": "步枪", "description": "中距离精准。", "delta": { "range": 5 } },
+  { "id": "3x-precision-scope", "name": "3倍精准瞄", "slot": "optic", "typeLabel": "瞄具", "compatible": "SCAR-H", "description": "中距离架点。", "delta": { "range": 5 } },
+  { "id": "6x-adjustable-ballistic", "name": "6倍可调弹道镜", "slot": "optic", "typeLabel": "瞄具", "compatible": "射手步枪", "description": "远距离精准打击。", "delta": { "range": 10 } },
+  { "id": "8x-ballistic-scope", "name": "8倍弹道镜", "slot": "optic", "typeLabel": "瞄具", "compatible": "狙击", "description": "100米外精准。", "delta": { "range": 15 } },
+  { "id": "osight-red-dot", "name": "OSIGHT红点", "slot": "optic", "typeLabel": "瞄具", "compatible": "冲锋枪", "description": "近战快开镜。", "delta": {} },
+  { "id": "holo-red-dot", "name": "全息红点", "slot": "optic", "typeLabel": "瞄具", "compatible": "冲锋枪", "description": "近战快开镜。", "delta": {} },
+  { "id": "no-magnification-holo", "name": "无倍率全息", "slot": "optic", "typeLabel": "瞄具", "compatible": "步枪", "description": "室内近距离快开镜。", "delta": {} },
+
+  { "id": "perst7-blue-laser", "name": "PERST-7蓝激光", "slot": "laser", "typeLabel": "激光/其他", "compatible": "通用", "description": "腰射+10%。", "delta": {} },
+  { "id": "dbal-x2-laser", "name": "DBAL-X2激光", "slot": "laser", "typeLabel": "激光/其他", "compatible": "通用", "description": "战术据枪辅助。", "delta": {} },
+  { "id": "green-laser", "name": "绿色镭射", "slot": "laser", "typeLabel": "激光/其他", "compatible": "冲锋枪", "description": "腰射容错。", "delta": {} },
+  { "id": "tactical-laser-ar57", "name": "战术镭射", "slot": "laser", "typeLabel": "激光/其他", "compatible": "AR-57", "description": "腰射精度+15%。", "delta": {} },
+  { "id": "peq2-laser", "name": "PEQ-2激光", "slot": "laser", "typeLabel": "激光/其他", "compatible": "冲锋枪", "description": "隐蔽辅助。", "delta": {} },
+  { "id": "dd-python-rail-panel", "name": "DD蟒蛇护木片", "slot": "handguard", "typeLabel": "激光/其他", "compatible": "SVD", "description": "轻量化。", "delta": { "fireRate": 3 } },
+  { "id": "kc-hound-rail-panel", "name": "KC猎犬护木片", "slot": "handguard", "typeLabel": "激光/其他", "compatible": "M7", "description": "轻量化，操控+5%。", "delta": { "fireRate": 5 } },
+
+  { "id": "high-speed-gas", "name": "高速导气", "slot": "gas", "typeLabel": "导气", "compatible": "腾龙", "description": "热门半改方案用导气配件。", "delta": { "fireRate": 5 } },
+  { "id": "stable-gas-device", "name": "稳固导气装置", "slot": "gas", "typeLabel": "导气", "compatible": "SR-3M", "description": "热门半改方案用导气配件。", "delta": { "recoil": -5 } },
+  { "id": "lightweight-tactical-handguard", "name": "轻量化战术护手", "slot": "handguard", "typeLabel": "护手", "compatible": "SVCH", "description": "室内爆发半改方案用护手。", "delta": { "fireRate": 5 } },
+  { "id": "green-laser-side", "name": "绿色镭射", "slot": "side", "typeLabel": "侧面", "compatible": "SR-3M", "description": "侧面槽位版本，腰射容错。", "delta": {} }
 ]

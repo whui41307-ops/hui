@@ -26,18 +26,30 @@ export const STATS_META: StatMeta[] = [
 
 export const ATTACHMENT_SLOTS: SlotMeta[] = [
   { id: "muzzle", label: "枪口" },
-  { id: "grip", label: "握把" },
+  { id: "barrel", label: "枪管" },
+  { id: "grip", label: "前握把" },
+  { id: "rear_grip", label: "后握把" },
   { id: "stock", label: "枪托" },
   { id: "magazine", label: "弹匣" },
   { id: "optic", label: "瞄准镜" },
+  { id: "laser", label: "激光/其他" },
+  { id: "gas", label: "导气" },
+  { id: "handguard", label: "护手" },
+  { id: "side", label: "侧面" },
 ];
 
 export const ATTACHMENT_SLOT_ORDER: AttachmentSlot[] = [
   "muzzle",
+  "barrel",
   "grip",
+  "rear_grip",
   "stock",
   "magazine",
   "optic",
+  "laser",
+  "gas",
+  "handguard",
+  "side",
 ];
 
 export const MAGNIFICATIONS = [

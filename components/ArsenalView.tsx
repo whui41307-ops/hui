@@ -231,7 +231,7 @@ function WeaponCard({
               <StatBar
                 key={s.key}
                 label={s.label}
-                value={weapon[s.key] as number}
+                value={weapon[s.key]}
                 unit={s.unit}
                 higherIsBetter={s.higherIsBetter}
               />
@@ -271,7 +271,7 @@ function StatMini({
   invert,
 }: {
   label: string;
-  value: number;
+  value: number | null;
   suffix?: string;
   invert?: boolean;
 }) {
@@ -281,8 +281,8 @@ function StatMini({
         {label}
       </span>
       <span className={"font-mono text-sm " + (invert ? "text-ink-muted" : "text-white")}>
-        {typeof value === "number" ? formatValue(value) : value}
-        {suffix ? <span className="ml-0.5 text-[10px] text-ink-faint">{suffix}</span> : null}
+        {formatValue(value)}
+        {value !== null && suffix ? <span className="ml-0.5 text-[10px] text-ink-faint">{suffix}</span> : null}
       </span>
     </div>
   );
@@ -296,11 +296,22 @@ function StatBar({
   max,
 }: {
   label: string;
-  value: number;
+  value: number | null;
   unit?: string;
   higherIsBetter: boolean;
   max?: number;
 }) {
+  if (value === null) {
+    return (
+      <div>
+        <div className="flex items-center justify-between text-[11px] text-ink-muted">
+          <span>{label}</span>
+          <span className="font-mono text-ink-faint">—</span>
+        </div>
+        <div className="mt-1 h-1.5 overflow-hidden rounded-sm bg-base-800" />
+      </div>
+    );
+  }
   const ceiling = max ?? 100;
   const clamped = Math.max(0, Math.min(ceiling, value));
   const pct = (clamped / ceiling) * 100;
@@ -423,7 +434,10 @@ function CompareRow({
   weapons: Weapon[];
   maxSlots: number;
 }) {
-  const values = weapons.map((w) => w[statKey]);
+  const values = weapons
+    .map((w) => w[statKey])
+    .filter((v): v is number => typeof v === "number");
+  const hasComparableValues = values.length > 0;
   const best = higherIsBetter ? Math.max(...values) : Math.min(...values);
   const worst = higherIsBetter ? Math.min(...values) : Math.max(...values);
   const globalMax = Math.max(...values.map((v) => Math.abs(v))) || 1;
@@ -433,8 +447,9 @@ function CompareRow({
       <div className="text-xs text-ink-muted">{label}</div>
       {weapons.map((w, idx) => {
         const v = w[statKey];
-        const isBest = values.length > 1 && v === best && best !== worst;
-        const pct = (Math.abs(v) / globalMax) * 100;
+        const isBest =
+          typeof v === "number" && values.length > 1 && v === best && best !== worst;
+        const pct = typeof v === "number" ? (Math.abs(v) / globalMax) * 100 : 0;
         return (
           <div key={w.id} className="flex items-center gap-2">
             <div className="relative h-1.5 flex-1 overflow-hidden rounded-sm bg-base-800">
@@ -453,7 +468,7 @@ function CompareRow({
               title={statKey}
             >
               {formatValue(v)}
-              {unit ? <span className="ml-0.5 text-[10px] text-ink-faint">{unit}</span> : null}
+              {typeof v === "number" && unit ? <span className="ml-0.5 text-[10px] text-ink-faint">{unit}</span> : null}
             </span>
           </div>
         );
@@ -467,7 +482,8 @@ function CompareRow({
   );
 }
 
-function formatValue(v: number) {
+function formatValue(v: number | null) {
+  if (v === null) return "—";
   if (Number.isInteger(v)) return v.toString();
   return v.toFixed(1);
 }

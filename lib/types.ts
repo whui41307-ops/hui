@@ -12,13 +12,19 @@ export interface Weapon {
   name: string;
   type: WeaponCategory;
   typeLabel: string;
-  damage: number;
-  fireRate: number;
-  magSize: number;
-  reloadTime: number;
-  recoil: number;
-  range: number;
-  caliber?: string;
+  damage: number | null;
+  armorDamage?: number | null;
+  fireRate: number | null;
+  accuracy?: number | null;
+  stability?: number | null;
+  magSize: number | null;
+  handling?: number | null;
+  reloadTime: number | null;
+  recoil: number | null;
+  range: number | null;
+  caliber?: string | null;
+  fireMode?: string | null;
+  rating?: string | null;
   description?: string;
 }
 
@@ -44,10 +50,16 @@ export interface StatMeta {
 
 export type AttachmentSlot =
   | "muzzle"
+  | "barrel"
   | "grip"
+  | "rear_grip"
   | "stock"
   | "magazine"
-  | "optic";
+  | "optic"
+  | "laser"
+  | "gas"
+  | "handguard"
+  | "side";
 
 export interface SlotMeta {
   id: AttachmentSlot;
@@ -72,6 +84,9 @@ export interface Attachment {
   id: string;
   name: string;
   slot: AttachmentSlot;
+  typeLabel?: string;
   description?: string;
+  negative?: string;
+  compatible?: string;
   delta: AttachmentDelta;
 }
