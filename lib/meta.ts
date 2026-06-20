@@ -3,6 +3,7 @@ import type {
   StatMeta,
   SlotMeta,
   AttachmentSlot,
+  StatKey,
 } from "./types";
 
 export const WEAPON_CATEGORIES: WeaponCategoryMeta[] = [
@@ -23,6 +24,26 @@ export const STATS_META: StatMeta[] = [
   { key: "recoil", label: "后坐力", unit: "", higherIsBetter: false },
   { key: "range", label: "有效射程", unit: "m", higherIsBetter: true },
 ];
+
+// 扩展属性（用于详情展示和完整雷达图）
+export const EXTENDED_STATS_META: StatMeta[] = [
+  ...STATS_META,
+  { key: "armorDamage", label: "护甲伤害", unit: "", higherIsBetter: true },
+  { key: "accuracy", label: "精准度", unit: "", higherIsBetter: true },
+  { key: "stability", label: "稳定性", unit: "", higherIsBetter: true },
+  { key: "handling", label: "操控性", unit: "", higherIsBetter: true },
+];
+
+// 各类型武器的评分权重（归一化后 × 权重 = 加权分，满分100）
+export const SCORE_WEIGHTS: Record<string, Partial<Record<StatKey, number>>> = {
+  ar:      { damage: 25, fireRate: 25, recoil: 15, range: 15, magSize: 10, reloadTime: 10 },
+  smg:     { damage: 15, fireRate: 30, recoil: 20, range: 5,  magSize: 15, reloadTime: 15 },
+  dmr:     { damage: 30, fireRate: 15, recoil: 15, range: 25, magSize: 5,  reloadTime: 10 },
+  sr:      { damage: 35, fireRate: 5,  recoil: 20, range: 30, magSize: 5,  reloadTime: 5  },
+  shotgun: { damage: 30, fireRate: 10, recoil: 15, range: 5,  magSize: 20, reloadTime: 20 },
+  lmg:     { damage: 20, fireRate: 25, recoil: 15, range: 20, magSize: 10, reloadTime: 10 },
+  pistol:  { damage: 25, fireRate: 25, recoil: 20, range: 10, magSize: 10, reloadTime: 10 },
+};
 
 export const ATTACHMENT_SLOTS: SlotMeta[] = [
   { id: "muzzle", label: "枪口" },

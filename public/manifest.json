@@ -1,0 +1,30 @@
+{
+  "name": "三角洲行动·战术数据工具站",
+  "short_name": "三角洲工具",
+  "description": "武器库 | 配装器 | 灵敏度计算器 — 纯前端战术工具",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0d0c",
+  "theme_color": "#0a0d0c",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["games", "utilities"],
+  "lang": "zh-CN"
+}

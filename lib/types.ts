@@ -39,7 +39,11 @@ export type StatKey =
   | "magSize"
   | "reloadTime"
   | "recoil"
-  | "range";
+  | "range"
+  | "armorDamage"
+  | "accuracy"
+  | "stability"
+  | "handling";
 
 export interface StatMeta {
   key: StatKey;
@@ -78,15 +82,23 @@ export interface AttachmentDelta {
   reloadTime?: number;
   recoil?: number;
   range?: number;
+  armorDamage?: number;
+  accuracy?: number;
+  stability?: number;
+  handling?: number;
 }
+
+export type Rarity = "white" | "green" | "blue" | "purple" | "gold";
 
 export interface Attachment {
   id: string;
   name: string;
   slot: AttachmentSlot;
   typeLabel?: string;
+  rarity?: Rarity;
   description?: string;
   negative?: string;
   compatible?: string;
+  price?: number;
   delta: AttachmentDelta;
 }

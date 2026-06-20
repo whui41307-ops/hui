@@ -1,10 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { SWRegistration } from "@/components/SWRegistration";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0a0d0c",
+};
 
 export const metadata: Metadata = {
-  title: "三角洲行动 · 战术数据工具站",
+  title: {
+    default: "三角洲行动 · 战术数据工具站",
+    template: "%s",
+  },
   description:
-    "《三角洲行动》中文战术数据工具站：武器库数据查询、配件配装实时演算、鼠标灵敏度换算。纯前端，数据全部内置。",
+    "《三角洲行动》中文战术数据工具站：武器库数据查询（S10赛季27把武器）、配件配装实时演算（90个配件含价格）、鼠标灵敏度换算（cm/360°）。纯前端，数据全部内置，免费使用。",
   keywords: [
     "三角洲行动",
     "武器数据",
@@ -12,13 +22,32 @@ export const metadata: Metadata = {
     "灵敏度计算器",
     "cm/360",
     "战术工具",
+    "S10赛季",
+    "武器库",
   ],
   authors: [{ name: "Delta Toolkit" }],
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
+  other: {
+    "mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-status-bar-style": "black-translucent",
+  },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "三角洲行动 · 战术数据工具站",
     description: "武器库 · 配装器 · 灵敏度计算器 — 纯前端战术工具",
     type: "website",
     locale: "zh_CN",
+    siteName: "三角洲行动战术工具站",
+  },
+  twitter: {
+    card: "summary",
+    title: "三角洲行动 · 战术数据工具站",
+    description: "武器库 · 配装器 · 灵敏度计算器 — 纯前端战术工具",
   },
 };
 
@@ -30,6 +59,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <body className="font-sans text-ink">
+        <SWRegistration />
         <div className="mx-auto flex min-h-screen max-w-7xl flex-col px-4 sm:px-6">
           <SiteHeader />
           <main className="flex-1 py-8 sm:py-12">{children}</main>
@@ -68,6 +98,12 @@ function SiteHeader() {
         </a>
         <a href="/sensitivity" className="nav-link">
           灵敏度
+        </a>
+        <a href="/guides" className="nav-link">
+          攻略
+        </a>
+        <a href="/maps" className="nav-link">
+          地图
         </a>
       </nav>
     </header>

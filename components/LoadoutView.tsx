@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useCallback } from "react";
+import { useSearchParams } from "next/navigation";
 import type {
   Weapon,
   Attachment,
@@ -11,11 +12,13 @@ import { ATTACHMENT_SLOT_ORDER, ATTACHMENT_SLOTS, STATS_META } from "@/lib/meta"
 
 type Loadout = Partial<Record<AttachmentSlot, string | null>>;
 type Preset = {
+  id?: string;
   name: string;
   description: string;
   weaponId: string;
   slots: Partial<Record<AttachmentSlot, string>>;
 };
+type SavedPreset = Preset & { id: string; createdAt: number };
 
 const LOADOUT_PRESETS: Preset[] = [
   {
@@ -85,6 +88,83 @@ export default function LoadoutView({
     weapons[0]?.id ?? null
   );
   const [loadout, setLoadout] = useState<Loadout>(() => emptyLoadout());
+  const [savedPresets, setSavedPresets] = useState<SavedPreset[]>([]);
+  const [saveDialogOpen, setSaveDialogOpen] = useState(false);
+  const [saveName, setSaveName] = useState("");
+  const [saveDesc, setSaveDesc] = useState("");
+  const [copySuccess, setCopySuccess] = useState(false);
+  const [shareSuccess, setShareSuccess] = useState(false);
+
+  // 从 localStorage 加载已保存方案
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("delta-loadout-saves");
+      if (raw) setSavedPresets(JSON.parse(raw));
+    } catch {}
+  }, []);
+
+  function persistSaves(saves: SavedPreset[]) {
+    setSavedPresets(saves);
+    localStorage.setItem("delta-loadout-saves", JSON.stringify(saves));
+  }
+
+  // ─── URL 分享 ───────────────────────────────────────────────
+  // 格式: ?w=weaponId&s=attachmentId1,attachmentId2,...
+  function encodeLoadout(wId: string | null, lo: Loadout): string {
+    if (!wId) return "";
+    const slots = ATTACHMENT_SLOT_ORDER
+      .map((slot) => lo[slot] ?? "")
+      .filter(Boolean)
+      .join(",");
+    const encoded = btoa(`${wId}|${slots}`);
+    return encoded;
+  }
+
+  function decodeLoadout(encoded: string): { wId: string; slots: Loadout } | null {
+    try {
+      const decoded = atob(encoded);
+      const [wId, slotsStr] = decoded.split("|");
+      if (!wId) return null;
+      const slots: Loadout = emptyLoadout();
+      if (slotsStr) {
+        slotsStr.split(",").forEach((id) => {
+          const slot = ATTACHMENT_SLOT_ORDER.find((s) => {
+            const a = attachments.find((x) => x.id === id);
+            return a?.slot === s;
+          });
+          if (slot) slots[slot] = id;
+        });
+      }
+      return { wId, slots };
+    } catch {
+      return null;
+    }
+  }
+
+  async function copyShareUrl() {
+    const encoded = encodeLoadout(weaponId, loadout);
+    if (!encoded) return;
+    const url = `${window.location.origin}${window.location.pathname}?loadout=${encoded}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareSuccess(true);
+      setTimeout(() => setShareSuccess(false), 2000);
+    } catch {}
+  }
+
+  // 从 URL 恢复配置
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const encoded = searchParams.get("loadout");
+    if (!encoded) return;
+    const result = decodeLoadout(encoded);
+    if (!result) return;
+    const wExists = weapons.some((w) => w.id === result.wId);
+    if (!wExists) return;
+    setWeaponId(result.wId);
+    setLoadout(result.slots);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const weapon = useMemo(
     () => weapons.find((w) => w.id === weaponId) ?? null,
@@ -109,6 +189,12 @@ export default function LoadoutView({
     return list;
   }, [loadout, attachments]);
 
+  // 总价
+  const totalPrice = useMemo(
+    () => selectedAttachments.reduce((sum, a) => sum + (a.price ?? 0), 0),
+    [selectedAttachments]
+  );
+
   const totals = useMemo(() => {
     if (!weapon) return null;
     const accPct: Record<StatKey, number> = {
@@ -118,6 +204,10 @@ export default function LoadoutView({
       reloadTime: 0,
       recoil: 0,
       range: 0,
+      armorDamage: 0,
+      accuracy: 0,
+      stability: 0,
+      handling: 0,
     };
     for (const a of selectedAttachments) {
       for (const k of Object.keys(a.delta) as StatKey[]) {
@@ -159,6 +249,26 @@ export default function LoadoutView({
         pct: accPct.range,
         final: computeFinal(weapon.range, accPct.range, 0),
       },
+      armorDamage: {
+        base: (weapon as any).armorDamage ?? null,
+        pct: accPct.armorDamage,
+        final: computeFinal((weapon as any).armorDamage ?? null, accPct.armorDamage, 0),
+      },
+      accuracy: {
+        base: (weapon as any).accuracy ?? null,
+        pct: accPct.accuracy,
+        final: computeFinal((weapon as any).accuracy ?? null, accPct.accuracy, 0),
+      },
+      stability: {
+        base: (weapon as any).stability ?? null,
+        pct: accPct.stability,
+        final: computeFinal((weapon as any).stability ?? null, accPct.stability, 0),
+      },
+      handling: {
+        base: (weapon as any).handling ?? null,
+        pct: accPct.handling,
+        final: computeFinal((weapon as any).handling ?? null, accPct.handling, 0),
+      },
     };
     return result;
   }, [weapon, selectedAttachments]);
@@ -182,6 +292,59 @@ export default function LoadoutView({
 
     setWeaponId(nextWeapon?.id ?? null);
     setLoadout(nextLoadout);
+  }
+
+  function saveCurrentAsPreset() {
+    if (!saveName.trim()) return;
+    const newPreset: SavedPreset = {
+      id: `custom-${Date.now()}`,
+      name: saveName.trim(),
+      description: saveDesc.trim(),
+      weaponId: weaponId ?? "",
+      slots: Object.fromEntries(
+        Object.entries(loadout).map(([k, v]) => [k, v ?? undefined])
+      ) as Partial<Record<AttachmentSlot, string>>,
+      createdAt: Date.now(),
+    };
+    persistSaves([newPreset, ...savedPresets]);
+    setSaveDialogOpen(false);
+    setSaveName("");
+    setSaveDesc("");
+  }
+
+  function deletePreset(id: string) {
+    persistSaves(savedPresets.filter((p) => p.id !== id));
+  }
+
+  function exportLoadoutAsText(): string {
+    if (!weapon) return "";
+    const lines = [
+      `【三角洲行动 · 配装方案】`,
+      `武器：${weapon.name}`,
+      `配件总价：${formatPrice(totalPrice)} 哈夫币`,
+      ``,
+      ...selectedAttachments.map(
+        (a) => `  ${slotLabelOf(a.slot)}：${a.name} (${formatPrice(a.price ?? 0)})`
+      ),
+      ``,
+      `最终属性：`,
+      ...STATS_META.map((m) => {
+        const entry = totals?.[m.key];
+        if (!entry || entry.base === null) return `  ${m.label}：—`;
+        return `  ${m.label}：${entry.base} → ${entry.final}${m.unit ?? ""} (${entry.pct > 0 ? "+" : ""}${entry.pct}%)`;
+      }),
+    ];
+    return lines.join("\n");
+  }
+
+  async function copyExportText() {
+    const text = exportLoadoutAsText();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopySuccess(true);
+      setTimeout(() => setCopySuccess(false), 2000);
+    } catch {}
   }
 
   return (
@@ -239,7 +402,116 @@ export default function LoadoutView({
           )}
         </div>
 
-        <StatsPanel weapon={weapon} totals={totals} selectedAttachments={selectedAttachments} />
+        <StatsPanel weapon={weapon} totals={totals} selectedAttachments={selectedAttachments} totalPrice={totalPrice} />
+
+        {/* 方案保存 / 导出 */}
+        <div className="panel p-4">
+          <div className="flex items-center justify-between mb-3">
+            <div className="text-xs uppercase tracking-[0.3em] text-tactical-300">
+              方案管理
+            </div>
+            <button
+              type="button"
+              onClick={() => setSaveDialogOpen(!saveDialogOpen)}
+              className="rounded-sm border border-accent/50 bg-accent/10 px-3 py-1.5 text-xs text-accent hover:bg-accent/20"
+            >
+              保存当前方案
+            </button>
+          </div>
+
+          {saveDialogOpen && (
+            <div className="mb-4 rounded-sm border border-base-700 bg-base-950/60 p-3">
+              <div className="mb-2 text-xs text-ink-muted">方案名称</div>
+              <input
+                type="text"
+                value={saveName}
+                onChange={(e) => setSaveName(e.target.value)}
+                placeholder="例如：我的冲锋配置"
+                className="mb-2 w-full rounded-sm border border-base-700 bg-base-950 px-3 py-2 text-sm text-white placeholder:text-ink-faint outline-none focus:border-accent/60"
+              />
+              <div className="mb-2 text-xs text-ink-muted">描述（可选）</div>
+              <input
+                type="text"
+                value={saveDesc}
+                onChange={(e) => setSaveDesc(e.target.value)}
+                placeholder="简要说明这套配置的用途..."
+                className="mb-3 w-full rounded-sm border border-base-700 bg-base-950 px-3 py-2 text-sm text-white placeholder:text-ink-faint outline-none focus:border-accent/60"
+              />
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={saveCurrentAsPreset}
+                  disabled={!saveName.trim()}
+                  className="flex-1 rounded-sm border border-accent/60 bg-accent/15 py-2 text-sm text-accent hover:bg-accent/25 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  确认保存
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSaveDialogOpen(false)}
+                  className="flex-1 rounded-sm border border-base-700 py-2 text-sm text-ink-muted hover:text-white"
+                >
+                  取消
+                </button>
+              </div>
+            </div>
+          )}
+
+          {savedPresets.length > 0 && (
+            <div className="space-y-2">
+              {savedPresets.map((p) => (
+                <div key={p.id} className="flex items-start justify-between gap-2 rounded-sm border border-base-700 bg-base-950/40 p-3">
+                  <div className="flex-1 text-left">
+                    <div className="text-sm font-semibold text-white">{p.name}</div>
+                    {p.description && (
+                      <p className="mt-0.5 text-[11px] text-ink-muted">{p.description}</p>
+                    )}
+                    <div className="mt-1 text-[10px] text-ink-faint">
+                      {new Date(p.createdAt).toLocaleDateString("zh-CN")}
+                    </div>
+                  </div>
+                  <div className="flex gap-1">
+                    <button
+                      type="button"
+                      onClick={() => applyPreset(p)}
+                      className="rounded-sm border border-base-600 px-2 py-1 text-[11px] text-ink-muted hover:border-accent/50 hover:text-white"
+                    >
+                      加载
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => deletePreset(p.id)}
+                      className="rounded-sm border border-base-700 px-2 py-1 text-[11px] text-ink-faint hover:border-red-500/50 hover:text-red-400"
+                    >
+                      删除
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {savedPresets.length === 0 && !saveDialogOpen && (
+            <div className="text-xs text-ink-faint">暂无已保存方案，点击上方按钮保存当前配置</div>
+          )}
+
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={copyExportText}
+              className="rounded-sm border border-base-700 bg-base-950/40 py-2 text-xs text-ink-muted hover:border-accent/50 hover:text-white"
+            >
+              {copySuccess ? "已复制 ✓" : "复制配装文本"}
+            </button>
+            <button
+              type="button"
+              onClick={copyShareUrl}
+              className="rounded-sm border border-base-700 bg-base-950/40 py-2 text-xs text-ink-muted hover:border-accent/50 hover:text-white"
+            >
+              {shareSuccess ? "已复制 ✓" : "分享链接"}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -367,6 +639,7 @@ function SlotPicker({
             active={opt.id === currentId}
             onClick={() => onPick(opt.id)}
             title={formatDelta(opt.delta)}
+            rarity={opt.rarity}
           />
         ))}
       </div>
@@ -386,17 +659,31 @@ function SlotPicker({
   );
 }
 
+function getRarityClass(rarity?: string) {
+  switch (rarity) {
+    case "gold": return "border-yellow-500/60";
+    case "purple": return "border-purple-500/60";
+    case "blue": return "border-blue-500/60";
+    case "green": return "border-green-500/60";
+    case "white": return "border-gray-400/60";
+    default: return "border-base-600";
+  }
+}
+
 function Option({
   label,
   active,
   onClick,
   title,
+  rarity,
 }: {
   label: string;
   active: boolean;
   onClick: () => void;
   title?: string;
+  rarity?: string;
 }) {
+  const rarityBorder = getRarityClass(rarity);
   return (
     <button
       type="button"
@@ -406,7 +693,7 @@ function Option({
         "rounded-sm border px-2.5 py-1.5 text-xs transition " +
         (active
           ? "border-accent/70 bg-accent/15 text-accent"
-          : "border-base-700 text-ink-muted hover:border-tactical-500/60 hover:text-white")
+          : `${rarityBorder} text-ink-muted hover:text-white`)
       }
     >
       {label}
@@ -418,6 +705,7 @@ function StatsPanel({
   weapon,
   totals,
   selectedAttachments,
+  totalPrice,
 }: {
   weapon: Weapon | null;
   totals: Record<
@@ -425,6 +713,7 @@ function StatsPanel({
     { base: number | null; pct: number; final: number | null }
   > | null;
   selectedAttachments: Attachment[];
+  totalPrice: number;
 }) {
   if (!weapon || !totals) {
     return (
@@ -458,6 +747,11 @@ function StatsPanel({
         </div>
         <div className="text-right text-[11px] text-ink-faint">
           <div>已装配 {selectedAttachments.length} 个配件</div>
+          {totalPrice > 0 && (
+            <div className="mt-0.5 text-accent">
+              {formatPrice(totalPrice)} 哈夫币
+            </div>
+          )}
         </div>
       </div>
 
@@ -486,7 +780,7 @@ function StatsPanel({
       <div className="mt-1 h-px w-full bg-base-700" />
 
       <div className="grid gap-2">
-        <div className="text-xs text-ink-muted">已选配件</div>
+        <div className="text-xs text-ink-muted">已选配件（价格）</div>
         {selectedAttachments.length === 0 ? (
           <div className="text-xs text-ink-faint">尚未装配任何配件</div>
         ) : (
@@ -499,8 +793,13 @@ function StatsPanel({
                     <span className="text-ink-muted">{slotLabelOf(a.slot)}：</span>
                     {a.name}
                   </span>
-                  <span className="font-mono text-[11px] text-ink-faint">
-                    {formatDelta(a.delta)}
+                  <span className="flex flex-col items-end gap-0.5">
+                    <span className="font-mono text-[11px] text-ink-faint">
+                      {formatDelta(a.delta)}
+                    </span>
+                    <span className="font-mono text-[11px] text-accent/70">
+                      {a.price ? formatPrice(a.price) : ""}
+                    </span>
                   </span>
                 </li>
               ))}
@@ -584,6 +883,10 @@ function formatDelta(delta: Partial<Record<StatKey, number>>): string {
     reloadTime: "换弹",
     recoil: "后坐力",
     range: "射程",
+    armorDamage: "护甲伤害",
+    accuracy: "精准度",
+    stability: "稳定性",
+    handling: "操控性",
   };
   const entries = (Object.keys(delta) as StatKey[])
     .filter((k) => typeof delta[k] === "number" && delta[k] !== 0)
@@ -600,4 +903,9 @@ function formatNumber(n: number | null, decimals: number) {
   if (n === null) return "—";
   if (Number.isInteger(n) && decimals === 0) return n.toString();
   return n.toFixed(decimals);
+}
+
+function formatPrice(n: number) {
+  if (n >= 10000) return `${(n / 10000).toFixed(1)}万`;
+  return n.toLocaleString("zh-CN");
 }
